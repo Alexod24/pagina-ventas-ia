@@ -165,183 +165,166 @@ export const FREE_TOOLS = [
 export const WORKSHOP_PROMPTS = [
   {
     id: 1,
-    step: 'Paso 1: Busca un diseño ganador en Pinterest y cópialo',
+    step: 'Paso 1: Inspírate en Pinterest y copia solo el diseño',
     tool: 'Pinterest (pinterest.com)',
-    previewTitle: 'Cómo elegir una buena referencia (sin caer en el error del catálogo)',
+    previewTitle: 'Elige la estética que te gusta (sin importar qué producto vende)',
     previewCaption:
-      'No empieces desde cero. Busca en Pinterest una página limpia que ya funcione visualmente y guárdala en tu celular o laptop.',
+      'No importa si la imagen de Pinterest vende zapatillas, relojes o cosméticos: solo queremos copiar su diseño y orden visual. Búscala, tómale captura o copia la imagen.',
     checklist: [
-      'Abre pinterest.com e inicia sesión (o usa el botón de abajo).',
-      'Busca exactamente: "landing page product UI" o "single product sales page".',
-      'Elige un diseño limpio de 1 columna (evita páginas con menús de 10 enlaces o 20 productos mezclados).',
-      'Haz clic derecho → "Copiar imagen" o tómale una captura de pantalla desde tu celular.',
+      'Entra a pinterest.com y busca: "landing page product UI" o "single product sales page".',
+      'Elige un diseño limpio de 1 columna (sin menús de 10 enlaces).',
+      'Haz clic derecho → "Copiar imagen" o tómale captura desde tu celular.',
     ],
     externalAction: {
-      label: 'Abrir búsqueda en Pinterest →',
+      label: 'Buscar diseños en Pinterest →',
       url: 'https://www.pinterest.com/search/pins/?q=landing%20page%20product%20UI',
     },
     imagePath: '/images/referencia-ecommerce.jpg',
-    imageAlt: 'Ejemplo de diseño limpio de página de ventas encontrado en Pinterest',
+    imageAlt: 'Ejemplo de diseño limpio encontrado en Pinterest',
     prompt: null,
   },
   {
     id: 2,
-    step: 'Paso 2: Mejora la foto de tu producto con IA (sin fondo casero)',
+    step: 'Paso 2: Prepara las fotos reales de TU producto con IA',
     tool: 'PhotoRoom / Gemini IA',
-    previewTitle: 'Convierte una foto tomada con celular en foto de estudio',
+    previewTitle: 'Ten listas tus propias fotos limpias antes de hablar con Gemini',
     previewCaption:
-      'Una página bonita con fotos oscuras o tomadas sobre la mesa de la cocina pierde confianza. Sube tu foto a PhotoRoom o Gemini y usa este prompt:',
+      'Como no venderemos el producto de Pinterest, mejora la foto de tu producto real para que luzca de estudio.',
     checklist: [
-      'Toma una foto nítida de tu producto con buena luz cerca de una ventana.',
-      'Entra a photoroom.com (o gemini.google.com) y sube tu foto.',
-      'Copia y pega el prompt de abajo para generar un fondo de estudio profesional.',
-      'Descarga la imagen mejorada para usarla luego en tu página de Gamma.',
+      'Toma una foto nítida de tu producto con buena luz.',
+      'Entra a photoroom.com o gemini.google.com y sube tu foto.',
+      'Usa este prompt para dejarla con fondo limpio de estudio:',
     ],
     externalAction: {
       label: 'Abrir PhotoRoom →',
       url: 'https://www.photoroom.com',
     },
     imagePath: '/images/pre-sport-studio.jpg',
-    imageAlt: 'Referencia visual de foto de producto mejorada en estudio IA',
-    prompt: `Actúa como fotógrafo comercial de e-commerce. Toma la foto de mi producto [NOMBRE DEL PRODUCTO], elimina el fondo casero y colócalo sobre un podio minimalista claro (#F8FAFC) con iluminación natural de estudio, sombra suave y detalles frescos alrededor. Alta nitidez en la etiqueta, listo para usar como imagen principal en mi página de ventas.`,
+    imageAlt: 'Foto de producto mejorada en estudio',
+    prompt: `Actúa como fotógrafo comercial de e-commerce. Toma la foto de mi producto [NOMBRE DEL PRODUCTO], elimina el fondo casero y colócalo sobre un podio minimalista claro (#F8FAFC) con iluminación natural de estudio, sombra suave y detalles frescos alrededor. Alta nitidez en la etiqueta, listo para mi página de ventas.`,
   },
   {
     id: 3,
-    step: 'Paso 3: Redacta con Gemini tu mensaje automático de WhatsApp',
-    tool: 'Gemini IA (gemini.google.com)',
-    previewTitle: 'Prepara el texto que llegará a tu WhatsApp cuando hagan clic',
+    step: 'Paso 3: Crea tu mensaje automático y tu wa.link personalizado',
+    tool: 'Gemini IA → crear.wa.link',
+    previewTitle: 'Ten a la mano tu enlace CTA (ej. https://wa.link/rr48uj)',
     previewCaption:
-      'Antes de armar la web, define qué mensaje te escribirá el cliente al tocar el botón para que cierres la venta en 2 mensajes.',
+      'Gemini te pedirá este enlace en la Fase 2 del siguiente paso. Créalo primero en crear.wa.link para tenerlo listo para pegar.',
     checklist: [
-      'Abre gemini.google.com en una pestaña nueva.',
-      'Copia el prompt de abajo, reemplaza los corchetes [ ] con tu producto y ciudad.',
-      'Elige la mejor de las 3 opciones que te dé Gemini y cópiala.',
-    ],
-    imagePath: null,
-    previewBox: {
-      whatsappBubble:
-        '¡Hola! Vi tu página y quiero pedir el Pack con entrega hoy en Huancayo. ¿Tienen stock disponible?',
-    },
-    prompt: `Redacta 3 mensajes automáticos cortos y naturales para poner en crear.wa.link cuando un cliente toque el botón de WhatsApp en mi página de ventas de [TU PRODUCTO O SERVICIO].
-
-Requisitos:
-- Debe sonar humano, directo y fácil de responder en 10 segundos.
-- Debe indicar qué producto o pack desea comprar y preguntar por disponibilidad o delivery hoy en [TU CIUDAD, ej: Huancayo].
-- Máximo 2 líneas por mensaje.`,
-  },
-  {
-    id: 4,
-    step: 'Paso 4: Genera tu enlace personalizado en crear.wa.link',
-    tool: 'crear.wa.link',
-    previewTitle: 'Ejemplo real personalizado: https://wa.link/rr48uj',
-    previewCaption:
-      'Convierte tu número + el mensaje del Paso 3 en un enlace corto listo para pegar dentro de los botones de tu página.',
-    checklist: [
-      'Entra a crear.wa.link desde tu navegador.',
-      'Selecciona el código de país (+51 Perú) y escribe tu número de WhatsApp.',
-      'Pega el mensaje automático que elegiste en el Paso 3.',
-      'Toca "Generar mi wa.link" y copia tu enlace (ejemplo real: https://wa.link/rr48uj).',
+      'Usa el prompt de abajo en Gemini para redactar tu mensaje automático de cierre.',
+      'Entra a crear.wa.link, pon tu número (+51) y pega ese mensaje.',
+      'Copia tu enlace corto generado (ejemplo real: https://wa.link/rr48uj).',
     ],
     externalAction: {
-      label: 'Ir a crear.wa.link →',
+      label: 'Crear mi enlace en crear.wa.link →',
       url: 'https://crear.wa.link',
     },
     imagePath: null,
-    prompt: null,
+    previewBox: {
+      whatsappBubble:
+        '¡Hola! Vi tu página y quiero pedir información con delivery hoy. (Ejemplo: https://wa.link/rr48uj)',
+    },
+    prompt: `Redacta 3 mensajes automáticos cortos y naturales para poner en crear.wa.link cuando un cliente toque el botón de WhatsApp en mi página de ventas de [TU PRODUCTO O SERVICIO]. Máximo 2 líneas por mensaje, tono humano y preguntando por disponibilidad en [TU CIUDAD, ej: Huancayo].`,
   },
   {
-    id: 5,
-    step: 'Paso 5: Sube la imagen de Pinterest a Gemini para crear tu Prompt Web',
-    tool: 'Gemini IA (Visión)',
-    previewTitle: 'El puente clave: de imagen de Pinterest a instrucciones para Gamma',
+    id: 4,
+    step: 'Paso 4: Pasa la imagen a Gemini con este Prompt por Fases',
+    tool: 'Gemini IA · Entrevista Guiada',
+    previewTitle: 'Gemini extrae el diseño y te pide tus datos paso a paso',
     previewCaption:
-      'Gemini leerá el diseño de Pinterest y redactará el prompt exacto para Gamma App, destacando todos los Call To Action hacia tu wa.link.',
+      'En lugar de que Gemini invente un producto, este prompt lo obliga a trabajar en 3 FASES: 1) Analiza el diseño de Pinterest, 2) Te pide tu wa.link, 3) Te pide tus productos, precios y fotos para recién generar el prompt de Gamma.',
     checklist: [
-      'En gemini.google.com, toca el ícono "+" o de imagen y sube la captura de Pinterest (Paso 1).',
-      'Copia el prompt de abajo y reemplaza https://wa.link/rr48uj por tu propio enlace del Paso 4.',
-      'Envía el mensaje y copia la respuesta completa que te entregue Gemini.',
+      'Abre gemini.google.com, toca "+" y sube la imagen que copiaste de Pinterest (Paso 1).',
+      'Copia y pega este Prompt por Fases junto con la imagen y envíalo.',
+      'No escribas nada más todavía: deja que Gemini te responda iniciando la Fase 1.',
     ],
     externalAction: {
       label: 'Abrir Gemini IA →',
       url: 'https://gemini.google.com',
     },
     imagePath: null,
-    prompt: `Actúa como Diseñador UI/UX y Copywriter Senior especialista en páginas de ventas de alta conversión.
+    prompt: `Actúa como Arquitecto UI/UX y Copywriter Senior especialista en páginas de ventas de alta conversión.
 
-Te adjunto una imagen de referencia que elegí en Pinterest. Analiza su diseño, paleta de colores, tipografía y orden de secciones, y créame un PROMPT DETALLADO listo para pegar en Gamma App (en formato "Página Web") para construir una página web visualmente igual a esta imagen, pero adaptada a mi negocio de: [ESCRIBE AQUÍ TU PRODUCTO O SERVICIO, ej: Packs FuXion / Florería en Huancayo].
+Te adjunto una imagen de referencia que saqué de Pinterest. OJO: NO quiero vender el producto que aparece en la imagen; solo quiero replicar su diseño visual, paleta de colores, estilo y orden de secciones para MI propio negocio.
 
-REGLAS OBLIGATORIAS:
-1. NO me entregues código HTML, CSS, React ni JavaScript; dame el prompt descriptivo sección por sección para Gamma App.
-2. Replica la estética y estructura visual de la imagen de Pinterest, pero elimina menús distractivos arriba.
-3. Destaca en TODO momento los Call To Action (botones grandes y llamativos de compra/pedido) para derivar al cliente directo a WhatsApp usando exactamente este enlace personalizado: https://wa.link/rr48uj
-4. Incluye un titular gancho en los primeros 3 segundos, beneficios claros por objetivo, prueba social local y un cierre único hacia https://wa.link/rr48uj.`,
+NO generes el prompt final todavía. Trabajaremos obligatoriamente en estas 3 FASES, esperando mi respuesta en cada una:
+
+🔹 FASE 1 (Solo análisis del diseño):
+Analiza la imagen de Pinterest y dime brevemente qué colores, estilo visual y estructura de secciones vas a replicar (eliminando menús distractivos). Al terminar, DETENTE y pídeme mi enlace personalizado de WhatsApp (wa.link) para usarlo en todos los botones Call To Action.
+
+🔹 FASE 2 (Link de WhatsApp / CTA):
+Cuando te envíe mi enlace wa.link, confírmalo y DETENTE para pedirme la información real de lo que estoy vendiendo: nombre de mi negocio, productos o servicios, precios, ofertas/delivery y fotos o detalles clave.
+
+🔹 FASE 3 (Prompt Final para Gamma App):
+Recién cuando tengas mis datos completos (Diseño de Pinterest + mi wa.link + mis productos y precios), créame un PROMPT FINAL completo, descriptivo sección por sección (SIN código HTML, CSS, React ni JS), listo para copiar y pegar en Gamma App (formato "Página Web"), destacando siempre los botones Call To Action hacia mi enlace de WhatsApp.
+
+¿Entendido? Comienza ahora mismo con la FASE 1 analizando la imagen que te adjunté.`,
+  },
+  {
+    id: 5,
+    step: 'Paso 5: Responde las 2 preguntas de Gemini (tu wa.link + tus precios)',
+    tool: 'Chat interactivo con Gemini',
+    previewTitle: 'Así debes responderle en el chat para que arme el prompt perfecto',
+    previewCaption:
+      'Cuando Gemini se detenga a preguntarte, respóndele en dos mensajes simples usando estas plantillas:',
+    checklist: [
+      'Cuando Gemini te pida el CTA (fin de Fase 1), respóndele: "Mi enlace de WhatsApp para todos los botones es: https://wa.link/rr48uj" (usa tu propio enlace).',
+      'Cuando Gemini te pida tus productos y precios (fin de Fase 2), envíale tu lista real (puedes usar la plantilla de abajo como guía).',
+      'Gemini te entregará el Prompt Final completo listo para Gamma.',
+    ],
+    imagePath: null,
+    prompt: `Aquí tienes la información de lo que realmente vendo para la FASE 2:
+- Nombre de mi marca: [Ej: FuXion Huancayo / Tu Marca]
+- Qué vendo y precios:
+  1) [Pack / Producto 1] — [Precio S/ ...] — [Beneficio principal en 1 línea]
+  2) [Pack / Producto 2] — [Precio S/ ...] — [Beneficio principal en 1 línea]
+  3) [Pack / Producto 3] — [Precio S/ ...] — [Beneficio principal en 1 línea]
+- Ciudad y entrega: [Ej: Delivery gratis hoy en Huancayo, pago contraentrega o Yape]
+- Enlace CTA obligatorio en todos los botones: https://wa.link/rr48uj
+
+Ahora sí, pásame el PROMPT FINAL para pegarlo en Gamma App.`,
   },
   {
     id: 6,
-    step: 'Paso 6: Pega el prompt en Gamma App y genera tu página',
+    step: 'Paso 6: Pega el Prompt Final en Gamma App y ¡Publica!',
     tool: 'Gamma App (gamma.app)',
-    previewTitle: 'Convierte el texto de Gemini en una página web real en 60 segundos',
+    previewTitle: 'De texto a página web publicada en 60 segundos',
     previewCaption:
-      'Gamma App diseñará las secciones automáticamente. Si prefieres probar ahora mismo sin pasar por Pinterest, usa el prompt respaldo de abajo:',
+      'Copia el prompt final que te entregó Gemini en la Fase 3 y llévalo a Gamma App siguiendo estos pasos:',
     checklist: [
-      'Entra a gamma.app e inicia sesión con tu cuenta de Google.',
-      'Haz clic en "Crear nuevo (Create new)" → "Generar (Generate)".',
-      'IMPORTANTE: Elige formato "Página web (Webpage)" — NO elijas Presentación.',
-      'Pega el prompt que te dio Gemini en el Paso 5 (o el prompt respaldo de abajo) y pulsa "Generar".',
+      'Entra a gamma.app → "Crear nuevo (Create new)" → "Generar (Generate)".',
+      'Elige formato "Página web (Webpage)" — NO presentación.',
+      'Pega el Prompt Final que generó Gemini en el Paso 5 y pulsa "Generar".',
+      'Reemplaza las imágenes por tus fotos reales (Paso 2), verifica que los botones abran tu wa.link y toca "Publicar".',
     ],
     externalAction: {
       label: 'Abrir Gamma App →',
       url: 'https://gamma.app',
     },
     imagePath: '/images/packs-objetivos.jpg',
-    imageAlt: 'Referencia de página de ventas generada por objetivos',
-    prompt: `Crea una Página Web (Landing Page de ventas) moderna, limpia y de alta conversión para [NOMBRE DE TU MARCA], replicando una estética limpia de fondo blanco (#FFFFFF), bloques de alto contraste en verde oscuro (#102318) y crema suave (#FDF4EE), con botones principales llamativos hacia WhatsApp.
-
-Estructura obligatoria:
-1. Barra superior: "ENVÍO GRATIS hoy en Huancayo · Atención inmediata por WhatsApp".
-2. Hero Banner principal: Titular gancho directo al dolor del cliente en 3 segundos, 3 insignias de confianza y botón gigante "PEDIR AHORA POR WHATSAPP →" enlazado a https://wa.link/rr48uj.
-3. Sección de 3 Objetivos o Packs claros con foto, beneficio principal y botón "QUIERO ESTE PACK →" hacia https://wa.link/rr48uj.
-4. Bloque de Oferta del Día con urgencia real ("¡Solo pocos packs disponibles hoy!") y testimonios reales locales.
-5. Cierre único con botón gigante de WhatsApp enlazado a https://wa.link/rr48uj.`,
-  },
-  {
-    id: 7,
-    step: 'Paso 7: Reemplaza fotos, verifica tu wa.link y ¡Publica!',
-    tool: 'Revisión Final y Lanzamiento',
-    previewTitle: 'Checklist de 60 segundos antes de compartir tu enlace',
-    previewCaption:
-      'Asegúrate de que tu página no tenga textos genéricos y que el botón de WhatsApp funcione desde cualquier celular.',
-    checklist: [
-      'Sube tus fotos reales mejoradas (del Paso 2) reemplazando las imágenes de ejemplo en Gamma.',
-      'Haz clic en los botones de Call To Action y verifica que todos abran tu enlace (ej. https://wa.link/rr48uj).',
-      'Activa la vista móvil en Gamma para comprobar que el titular y el botón se lean sin hacer zoom.',
-      'Haz clic en "Publicar / Compartir", copia la URL de tu página y ponla en tu bio de TikTok, Instagram y WhatsApp Business.',
-    ],
-    imagePath: null,
+    imageAlt: 'Resultado de página de ventas organizada por objetivos',
     prompt: null,
   },
   {
-    id: 8,
-    step: 'Paso 8 (Opcional): Crea un Cuaderno en Gemini (tu base de ventas)',
+    id: 7,
+    step: 'Paso 7 (Opcional): Crea un Cuaderno en Gemini (tu base de ventas)',
     tool: 'Gemini · Cuadernos (Notebook)',
-    previewTitle: '¿Cómo funcionan los Cuadernos en Gemini y por qué son tan útiles?',
+    previewTitle: '¿Cómo funcionan los Cuadernos en Gemini y por qué usarlos?',
     previewCaption:
-      'Un Cuaderno es un espacio de trabajo aislado donde subes tus propias fuentes (catálogo PDF, lista de precios, fichas técnicas o enlaces). Lo bueno: Gemini responde ÚNICAMENTE con tu información real (sin inventar precios ni beneficios), organiza tu negocio en un solo lugar y te permite generar textos de venta, respuestas para WhatsApp o guías al instante.',
+      'Un Cuaderno es un espacio de trabajo aislado donde subes tus propias fuentes (catálogo PDF, lista de precios o fichas técnicas). Lo bueno: Gemini responde ÚNICAMENTE con tu información real (cero alucinaciones ni precios inventados) y te permite sacar textos de venta o respuestas para WhatsApp al instante.',
     checklist: [
-      'Entra a gemini.google.com (o notebook.google.com) y abre la sección "Cuadernos" / Crear nuevo cuaderno.',
-      'En "Fuentes", sube el PDF de tu catálogo, tu lista de precios en Huancayo y las objeciones frecuentes de tus clientes.',
-      'Usa el chat del Cuaderno para pedirle respuestas exactas basadas SOLO en tus archivos (cero alucinaciones).',
-      'Guarda tus mejores respuestas como Notas o úsalas directamente en Gemini para actualizar tu página de ventas.',
+      'Entra a notebook.google.com (o sección Cuadernos en Gemini) y crea un cuaderno nuevo.',
+      'En "Fuentes", sube tu catálogo PDF, lista de precios y preguntas frecuentes.',
+      'Usa el chat del Cuaderno para pedirle respuestas exactas basadas solo en tus archivos.',
     ],
     externalAction: {
       label: 'Abrir Cuadernos en Gemini →',
       url: 'https://notebook.google.com',
     },
     imagePath: null,
-    prompt: `Basándote ÚNICAMENTE en las fuentes que subí a este Cuaderno (catálogo, precios y fichas de producto):
-
-1. Redacta 3 respuestas rápidas y amables para responder objeciones por WhatsApp (ej: precio, envío o cómo se toma).
-2. Extrae los 3 beneficios más claros de mi producto estrella sin usar palabras técnicas complicadas.
-3. Si algún dato no está en mis archivos, indícamelo en lugar de inventarlo.`,
+    prompt: `Basándote ÚNICAMENTE en las fuentes que subí a este Cuaderno:
+1. Redacta 3 respuestas rápidas y amables para responder objeciones por WhatsApp (precio, envío o modo de uso).
+2. Extrae los 3 beneficios más claros de mi producto estrella sin tecnicismos.
+3. Si algún dato no está en mis archivos, indícamelo sin inventarlo.`,
   },
 ];

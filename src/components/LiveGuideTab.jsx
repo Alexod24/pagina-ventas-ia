@@ -220,7 +220,7 @@ export default function LiveGuideTab({ stageMode }) {
           Guía en Vivo + Prompts Listos para Copiar
         </h2>
         <p className="mt-1 text-sm text-slate-600">
-          Sigue los 7 pasos detallados en orden vertical (más 1 paso opcional con Cuadernos de Gemini): inspírate en Pinterest, mejora tu foto, crea tu wa.link, genera el prompt con Gemini y publícalo en Gamma App.
+          Sigue este flujo guiado por fases: elige el diseño en Pinterest, prepara tus fotos y wa.link, haz la entrevista en 3 fases con Gemini y publica en Gamma App.
         </p>
 
         {/* Free Tools Bar (4 External Link Cards) */}
